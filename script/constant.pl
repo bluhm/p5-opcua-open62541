@@ -14,6 +14,8 @@ while(<$fh>) {
     ($version) = /^VERSION\s*=\s*(.*)/ unless $version;
 }
 close($fh);
+# use the open62541 include directory that Makefile.PL has configured
+my ($incdir) = grep { -d "$_/open62541" } ($inc =~ /-I(\S+)/g), '/usr/local/include';
 
 # type, prefix, header of generated Perl constants
 my @consts = (
@@ -87,7 +89,7 @@ sub parse_prefix {
     # header files were renamed over open62541 versions, find one of them
     my ($cf, $cfile);
     foreach my $h (split(/;/, $header)) {
-	$cfile = "/usr/local/include/open62541/$h.h";
+	$cfile = "$incdir/open62541/$h.h";
 	open($cf, '<', $cfile)
 	    and last;
 	undef $cf;

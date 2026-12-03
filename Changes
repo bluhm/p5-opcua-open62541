@@ -1,6 +1,7 @@
 Revision history for Perl extension OPCUA::Open62541.
 
 2.11
+  * Makefile.PL respects OPEN62541_PREFIX environment variable.
 
 2.10 2026-07-07
   * Fix memory leaks in setScalar/setArray and Subscriptions_create.
