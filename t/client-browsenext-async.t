@@ -227,6 +227,7 @@ like($reqid, qr/^\d+$/, "reqid number");
 $client->iterate(\$browsed, "browse deep");
 is($data, 'bar', "data out");
 
+$browsed = 0;
 is($client->{client}->sendAsyncBrowseNextRequest(
     {BrowseNextRequest_continuationPoints => [$cp]},
     sub {
