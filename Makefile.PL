@@ -6,11 +6,16 @@ use ExtUtils::MakeMaker;
 
 use Devel::CheckLib;
 
+# Set OPEN62541_PREFIX to use an open62541 that is not installed in /usr/local.
+my $prefix = $ENV{OPEN62541_PREFIX} || '/usr/local';
+my $libpath = "$prefix/lib";
+my $incpath = "$prefix/include";
+
 check_lib_or_exit(
     lib			=> 'open62541',
     header		=> 'open62541/types.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 );
 
 my @have;
@@ -21,8 +26,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/server.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_ServerConfig_customHostname');
 check_lib(
     function		=> "
@@ -31,8 +36,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/server.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_ServerConfig_serverUrls');
 check_lib(
     function		=> "
@@ -42,8 +47,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/server.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_ServerConfig_PKI');
 check_lib(
     function		=> "
@@ -54,8 +59,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/plugin/accesscontrol_default.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_AccessControl_default_verifyX509');
 check_lib(
     function		=> "
@@ -65,8 +70,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/plugin/accesscontrol_default.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_AccessControl_defaultWithLoginCallback');
 check_lib(
     function		=> 'crypt_checkpass("", "");',
@@ -80,8 +85,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/client_highlevel_async.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_Client_sendAsyncBrowseNextRequest');
 check_lib(
     function		=> "
@@ -90,8 +95,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/client.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_ClientConfig_applicationUri');
 check_lib(
     function		=> "
@@ -100,8 +105,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/client.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_SessionlessInvokeRequestType_urisVersionSize');
 check_lib(
     function		=> "
@@ -111,8 +116,8 @@ check_lib(
     not_execute		=> 1,
     lib			=> 'open62541',
     header		=> 'open62541/client.h',
-    libpath		=> '/usr/local/lib',
-    incpath		=> '/usr/local/include',
+    libpath		=> $libpath,
+    incpath		=> $incpath,
 ) and push @have, uc('UA_ProgramDiagnostic2DataType_StatusResult');
 my @defines = map { "-DHAVE_$_=1" } @have;
 
@@ -132,10 +137,10 @@ WriteMakefile(
 	'Marvin Knoblauch <mknob@genua.de>',
     ],
     LICENSE		=> 'perl_5',
-    LIBS		=> ['-L/usr/local/lib -lopen62541'],
+    LIBS		=> ["-L$libpath -lopen62541"],
     DEFINE		=> '',
     INC			=>
-	'-I. -I/usr/local/include '.
+	"-I. -I$incpath ".
 	"@defines ".
 	'-Wall -Wpointer-arith -Wuninitialized -Wstrict-prototypes '.
 	'-Wmissing-prototypes -Wunused -Wsign-compare -Wshadow '.
